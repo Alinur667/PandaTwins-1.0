@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PandaTwins 🐼</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1117;--bg2:#161B22;--card:#1C2333;--brand:#3B82F6;--brand-soft:rgba(59,130,246,0.12);--accent:#8B5CF6;--accent-soft:rgba(139,92,246,0.12);--green:#10B981;--green-soft:rgba(16,185,129,0.12);--orange:#F59E0B;--orange-soft:rgba(245,158,11,0.12);--text:#F0F6FC;--text2:#8B949E;--border:#30363D;--shadow:0 2px 16px rgba(0,0,0,.4);--shadow-lg:0 8px 40px rgba(0,0,0,.6);--radius:16px}
+[data-theme="light"]{--bg:#F7F9FC;--bg2:#fff;--card:#fff;--brand:#2563EB;--brand-soft:#EFF6FF;--accent:#7C3AED;--accent-soft:#F5F3FF;--green:#059669;--green-soft:#ECFDF5;--orange:#EA580C;--orange-soft:#FFF7ED;--text:#0F172A;--text2:#64748B;--border:#E2E8F0;--shadow:0 2px 16px rgba(15,23,42,.08);--shadow-lg:0 8px 40px rgba(15,23,42,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+h1,h2,h3,.logo-text{font-family:'Nunito',sans-serif}
+.screen{display:none;min-height:100vh}.screen.active{display:flex;flex-direction:column}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-text{font-size:20px;font-weight:900;color:var(--brand)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.theme-btn{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px;transition:all .2s;color:var(--text2)}
+.theme-btn:hover{border-color:var(--brand)}
+.nav-btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.nav-btn:hover{opacity:.9;transform:translateY(-1px)}
+/* LANDING */
+#landing{background:var(--bg)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(59,130,246,.1) 0%,transparent 65%);pointer-events:none}
+.hero-badge{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(59,130,246,.25);border-radius:100px;padding:6px 18px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;margin-bottom:28px}
+.panda-hero{font-size:96px;line-height:1;margin-bottom:24px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 32px rgba(59,130,246,.3))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero h1{font-size:clamp(34px,6vw,62px);font-weight:900;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:17px;color:var(--text2);max-width:500px;line-height:1.7;margin-bottom:40px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:12px;padding:15px 32px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,.4)}
+.btn-primary:hover{opacity:.9;transform:translateY(-2px)}
+.btn-sec{background:transparent;color:var(--text);border:2px solid var(--border);border-radius:12px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.btn-sec:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.stats{background:var(--brand);padding:40px 24px;display:flex;justify-content:center;gap:56px;flex-wrap:wrap}
+.stat{text-align:center}.stat-num{font-size:40px;font-weight:900;font-family:'Nunito',sans-serif;color:#fff}.stat-label{font-size:14px;color:rgba(255,255,255,.8);margin-top:4px}
+.section-wrap{padding:56px 24px;max-width:960px;margin:0 auto}
+.section-wrap h2{font-size:32px;font-weight:900;text-align:center;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.feat-card{background:var(--card);border-radius:var(--radius);padding:24px;border:1px solid var(--border);transition:all .2s}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--brand)}
+.feat-card .icon{font-size:32px;margin-bottom:14px}
+.feat-card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.feat-card p{color:var(--text2);font-size:14px;line-height:1.6}
+.steps-list{display:flex;flex-direction:column;gap:14px}
+.step-item{display:flex;gap:16px;background:var(--card);border-radius:var(--radius);padding:20px;border:1px solid var(--border)}
+.step-num{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;font-family:'Nunito',sans-serif;flex-shrink:0}
+.step-item h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.step-item p{color:var(--text2);font-size:13px;line-height:1.6}
+.footer-cta{background:var(--bg2);padding:56px 24px;text-align:center;border-top:1px solid var(--border)}
+.footer-cta h2{font-size:28px;font-weight:900;margin-bottom:12px}
+.footer-cta p{color:var(--text2);font-size:15px;margin-bottom:24px}
+/* ONBOARDING */
+#onboarding{background:var(--bg);align-items:center;justify-content:center;padding:24px}
+.ob-wrap{width:100%;max-width:520px}
+.prog-wrap{margin-bottom:28px}
+.prog-lbl{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-lbl span{font-size:12px;font-weight:700;color:var(--text2);font-family:'Nunito',sans-serif}
+.prog-track{height:5px;background:var(--border);border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;background:var(--brand);border-radius:100px;transition:width .4s ease}
+.ob-panda{text-align:center;font-size:68px;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+.ob-bubble{background:var(--brand-soft);border-radius:16px;padding:16px 20px;margin-bottom:22px;position:relative;border:1px solid rgba(59,130,246,.2)}
+.ob-bubble::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:9px solid var(--brand-soft)}
+.ob-bubble p{color:var(--text);font-size:16px;font-weight:600;line-height:1.6;text-align:center;font-family:'Nunito',sans-serif}
+.ob-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.ob-opt{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;font-size:15px;font-weight:600;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;text-align:left;display:flex;align-items:center;gap:12px}
+.ob-opt:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.ob-opt.sel{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.ob-inp{width:100%;padding:13px 16px;background:var(--card);border:2px solid var(--border);border-radius:12px;font-size:16px;font-family:'Nunito',sans-serif;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:14px}
+.ob-inp:focus{border-color:var(--brand)}
+.ob-btn{width:100%;background:var(--brand);color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(59,130,246,.3)}
+.ob-btn:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
+.ob-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.plan-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:14px}
+.plan-card h3{font-size:17px;font-weight:900;margin-bottom:14px;font-family:'Nunito',sans-serif}
+.plan-row{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);gap:12px}
+.plan-row:last-child{border-bottom:none}
+.plan-lbl{font-size:13px;color:var(--text2);flex-shrink:0}
+.plan-val{font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;text-align:right}
+/* DASHBOARD */
+#dashboard{background:var(--bg)}
+.dash-hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:13px 20px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dash-logo{display:flex;align-items:center;gap:8px;margin-right:4px}
+.dash-logo span:first-child{font-size:20px}
+.dash-logo span:last-child{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;color:var(--brand)}
+.pill{border-radius:100px;padding:5px 13px;font-size:12px;font-weight:800;font-family:'Nunito',sans-serif;border:1px solid;white-space:nowrap}
+.pill-s{background:var(--orange-soft);color:var(--orange);border-color:rgba(245,158,11,.3)}
+.pill-x{background:var(--green-soft);color:var(--green);border-color:rgba(16,185,129,.3)}
+.pill-f{background:var(--accent-soft);color:var(--accent);border-color:rgba(139,92,246,.3);cursor:pointer}
+.pill-f:hover{opacity:.8}
+.dash-body{padding:18px;max-width:840px;margin:0 auto}
+.welcome-card{background:linear-gradient(135deg,var(--brand),var(--accent));border-radius:var(--radius);padding:22px;display:flex;align-items:center;gap:16px;margin-bottom:18px;color:#fff}
+.w-panda{font-size:56px;animation:float 3s ease-in-out infinite}
+.w-text h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.w-text p{font-size:13px;opacity:.9;line-height:1.5}
+.sec-title{font-size:16px;font-weight:900;margin-bottom:12px}
+.lesson-card{background:var(--card);border-radius:var(--radius);padding:18px;border:1px solid var(--border);margin-bottom:12px;cursor:pointer;transition:all .2s}
+.lesson-card:hover{box-shadow:var(--shadow-lg);border-color:var(--brand);transform:translateY(-2px)}
+.l-meta{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.l-tag{border-radius:8px;padding:3px 10px;font-size:11px;font-weight:800;font-family:'Nunito',sans-serif;background:var(--brand-soft);color:var(--brand)}
+.l-time{color:var(--text2);font-size:11px}
+.lesson-card h3{font-size:16px;font-weight:800;margin-bottom:5px}
+.lesson-card p{color:var(--text2);font-size:13px;line-height:1.5;margin-bottom:12px}
+.l-btn{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:9px 20px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.l-btn:hover{opacity:.9;transform:translateY(-1px)}
+.forecast-card{background:var(--green-soft);border:1px solid rgba(16,185,129,.25);border-radius:var(--radius);padding:16px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.f-icon{font-size:30px}
+.f-text h4{font-size:13px;font-weight:800;color:var(--green);margin-bottom:3px;font-family:'Nunito',sans-serif}
+.f-text p{font-size:12px;color:var(--text2);line-height:1.5}
+.prog-card{background:var(--card);border-radius:var(--radius);padding:16px;border:1px solid var(--border);margin-bottom:18px}
+.prog-row{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-row span:first-child{font-weight:700;font-size:13px}
+.prog-row span:last-child{color:var(--text2);font-size:12px}
+.pbar{height:7px;background:var(--border);border-radius:100px;overflow:hidden;margin-bottom:4px}
+.pfill{height:100%;background:var(--brand);border-radius:100px}
+/* LESSON */
+#lesson{background:var(--bg)}
+.lesson-hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:13px 20px;display:flex;align-items:center;gap:12px}
+.back-btn{background:none;border:2px solid var(--border);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2);transition:all .2s}
+.back-btn:hover{border-color:var(--brand);color:var(--brand)}
+.lesson-prog-wrap{flex:1}
+.lesson-title-lbl{font-weight:800;font-size:13px;white-space:nowrap}
+.lesson-body{padding:18px;max-width:660px;margin:0 auto}
+/* FLASHCARD */
+.flashcard{background:var(--card);border-radius:20px;padding:42px 30px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);cursor:pointer;transition:all .2s;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:18px}
+.flashcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.c-hint{color:var(--text2);font-size:12px;margin-bottom:16px;font-weight:600}
+.c-word{font-size:38px;font-weight:900;font-family:'Nunito',sans-serif;margin-bottom:9px}
+.c-phon{color:var(--text2);font-size:16px;margin-bottom:12px}
+.c-trans{font-size:22px;font-weight:800;color:var(--brand);font-family:'Nunito',sans-serif;display:none}
+.c-trans.show{display:block}
+.c-ex{color:var(--text2);font-size:13px;font-style:italic;margin-top:9px;display:none}
+.c-ex.show{display:block}
+.card-acts{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.c-btn{border:none;border-radius:12px;padding:11px 22px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.c-btn.hard{background:rgba(239,68,68,.12);color:#EF4444}.c-btn.hard:hover{background:#EF4444;color:#fff}
+.c-btn.ok{background:var(--orange-soft);color:var(--orange)}.c-btn.ok:hover{background:var(--orange);color:#fff}
+.c-btn.easy{background:var(--green-soft);color:var(--green)}.c-btn.easy:hover{background:var(--green);color:#fff}
+.c-btn.reveal{background:var(--brand-soft);color:var(--brand);min-width:170px}.c-btn.reveal:hover{background:var(--brand);color:#fff}
+/* QUIZ */
+.quiz-q{background:var(--card);border-radius:var(--radius);padding:26px;margin-bottom:14px;border:1px solid var(--border)}
+.quiz-lbl{color:var(--text2);font-size:11px;font-weight:700;margin-bottom:9px;font-family:'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.quiz-txt{font-size:19px;font-weight:800;line-height:1.4;font-family:'Nunito',sans-serif}
+.quiz-opts{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.q-opt{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px 15px;cursor:pointer;font-size:14px;font-weight:600;font-family:'Nunito',sans-serif;color:var(--text);transition:all .15s;text-align:left;display:flex;align-items:center;gap:10px}
+.q-opt:hover:not(.dis){border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.q-opt.ok{border-color:var(--green)!important;background:var(--green-soft)!important;color:var(--green)!important}
+.q-opt.no{border-color:#EF4444!important;background:rgba(239,68,68,.1)!important;color:#EF4444!important}
+.q-opt.dis{pointer-events:none}
+.quiz-fb{border-radius:12px;padding:13px 17px;font-weight:700;font-size:13px;font-family:'Nunito',sans-serif;margin-bottom:13px;display:none}
+.quiz-fb.ok{background:var(--green-soft);color:var(--green);display:block}
+.quiz-fb.no{background:rgba(239,68,68,.1);color:#EF4444;display:block}
+/* CHAT */
+.chat-wrap{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}
+.chat-msgs{padding:16px;min-height:260px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:9px;align-items:flex-start}
+.msg.u{flex-direction:row-reverse}
+.msg-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.msg.ai .msg-av{background:var(--brand-soft)}
+.msg.u .msg-av{background:var(--brand)}
+.msg-bub{max-width:76%;padding:10px 14px;border-radius:15px;font-size:13px;line-height:1.6}
+.msg.ai .msg-bub{background:var(--bg2);color:var(--text);border-radius:4px 15px 15px 15px}
+.msg.u .msg-bub{background:var(--brand);color:#fff;border-radius:15px 4px 15px 15px}
+.chat-inp-wrap{display:flex;gap:9px;padding:13px;border-top:1px solid var(--border)}
+.chat-inp{flex:1;padding:10px 14px;background:var(--bg);border:2px solid var(--border);border-radius:12px;font-size:13px;font-family:'Nunito Sans',sans-serif;color:var(--text);outline:none}
+.chat-inp:focus{border-color:var(--brand)}
+.chat-send{background:var(--brand);color:#fff;border:none;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.chat-send:hover:not(:disabled){opacity:.9}
+.chat-send:disabled{opacity:.4;cursor:not-allowed}
+.typing{display:flex;gap:4px;align-items:center}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--text2);animation:blink 1.4s infinite both}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+/* COMPLETE */
+.complete{text-align:center;padding:42px 20px;display:none}
+.complete.show{display:block}
+.cp{font-size:84px;margin-bottom:12px;animation:bounce .6s ease}
+@keyframes bounce{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.complete h2{font-size:28px;font-weight:900;margin-bottom:7px}
+.complete p{color:var(--text2);font-size:14px;margin-bottom:24px}
+.c-stats{display:flex;justify-content:center;gap:26px;margin-bottom:24px;flex-wrap:wrap}
+.cs{text-align:center}
+.cs-n{font-size:32px;font-weight:900;font-family:'Nunito',sans-serif;color:var(--brand)}
+.cs-l{font-size:12px;color:var(--text2);margin-top:3px}
+/* FEEDBACK */
+.fb-btn{position:fixed;bottom:20px;right:20px;background:var(--accent);color:#fff;border:none;border-radius:100px;padding:10px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;box-shadow:0 4px 20px rgba(139,92,246,.45);z-index:999;transition:all .2s}
+.fb-btn:hover{transform:translateY(-2px)}
+.fb-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:20px}
+.fb-modal.open{display:flex}
+.fb-box{background:var(--card);border-radius:20px;padding:26px;max-width:400px;width:100%;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fb-box h3{font-size:19px;font-weight:900;margin-bottom:6px;font-family:'Nunito',sans-serif}
+.fb-box p{color:var(--text2);font-size:13px;margin-bottom:16px}
+.fb-stars{display:flex;gap:7px;margin-bottom:13px}
+.fb-s{font-size:28px;cursor:pointer;filter:grayscale(1);transition:all .15s}
+.fb-s.on{filter:grayscale(0);transform:scale(1.15)}
+.fb-ta{width:100%;min-height:80px;padding:10px;background:var(--bg);border:2px solid var(--border);border-radius:12px;font-size:13px;font-family:'Nunito Sans',sans-serif;color:var(--text);resize:none;outline:none;margin-bottom:13px}
+.fb-ta:focus{border-color:var(--brand)}
+.fb-acts{display:flex;gap:9px}
+.fb-cancel{flex:1;background:none;border:2px solid var(--border);border-radius:12px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;color:var(--text2)}
+.fb-submit{flex:2;background:var(--brand);color:#fff;border:none;border-radius:12px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif}
+@media(max-width:600px){.hero{padding:48px 18px 36px}.stats{gap:28px}.welcome-card{flex-direction:column;text-align:center}.dash-hdr{gap:7px}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="screen active">
+  <nav>
+    <a class="logo" href="#"><span style="font-size:22px">🐼</span><span class="logo-text">PandaTwins</span></a>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()" id="theme-icon-0">🌙</button>
+      <button class="nav-btn" onclick="goTo('onboarding')">Начать бесплатно →</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-badge">🎓 AI-платформа нового поколения</div>
+    <div class="panda-hero">🐼</div>
+    <h1>Учись с умом.<br><span>Расти каждый день.</span></h1>
+    <p>Panda AI создаёт персональный план под твой характер. Только проверенный контент — никакого фейка.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="goTo('onboarding')">Попробовать бесплатно 🐼</button>
+      <button class="btn-sec" onclick="document.querySelector('.section-wrap').scrollIntoView({behavior:'smooth'})">Как работает?</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">форматов уроков</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">проверенный контент</div></div>
+    <div class="stat"><div class="stat-num">5–15</div><div class="stat-label">минут в день</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">предметов</div></div>
+  </div>
+  <div class="section-wrap">
+    <h2>Почему PandaTwins?</h2>
+    <div class="grid">
+      <div class="feat-card"><div class="icon">🧠</div><h3>Panda AI на старте</h3><p>Умный AI-психолог изучает твой характер и создаёт персональный план — не шаблон, а именно твой путь.</p></div>
+      <div class="feat-card"><div class="icon">🎭</div><h3>Под твой психотип</h3><p>Эмпат, интроверт, визуал, практик — уроки адаптированы под то, как ты воспринимаешь мир.</p></div>
+      <div class="feat-card"><div class="icon">✅</div><h3>Только правда</h3><p>Каждый факт из проверенного источника. Panda AI честно скажет если не уверен.</p></div>
+      <div class="feat-card"><div class="icon">🐼</div><h3>Живая панда</h3><p>Радуется успехам, переживает ошибки. Создаёт настоящую эмоциональную связь с обучением.</p></div>
+      <div class="feat-card"><div class="icon">📈</div><h3>Честный прогноз</h3><p>Не «за 7 дней», а реальные сроки на основе твоего темпа и цели.</p></div>
+      <div class="feat-card"><div class="icon">⚡</div><h3>5–15 минут</h3><p>Короткие уроки под твой ритм. Утром, днём, вечером — всегда найдётся время.</p></div>
+    </div>
+  </div>
+  <div class="section-wrap" style="padding-top:0">
+    <h2>Как это работает?</h2>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-num">1</div><div><h3>Panda AI тебя изучает</h3><p>6 умных вопросов: цель, характер, психотип, время. Занимает 2 минуты.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><h3>Получаешь персональный план</h3><p>Roadmap под тебя с реальным прогнозом. Никаких шаблонов.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><h3>Учишься в своём стиле</h3><p>Для эмпата — через истории. Для практика — через задачи. Для визуала — через образы.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><h3>Видишь рост каждый день</h3><p>Стрик, XP, прогноз. Панда отмечает каждый успех.</p></div></div>
+    </div>
+  </div>
+  <div class="footer-cta">
+    <h2>Готов? 🐼</h2>
+    <p>Бесплатно. Без карточки. 2 минуты на настройку.</p>
+    <button class="btn-primary" onclick="goTo('onboarding')">Начать с Panda AI →</button>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="screen">
+  <nav>
+    <a class="logo" href="#" onclick="goTo('landing')"><span style="font-size:22px">🐼</span><span class="logo-text">PandaTwins</span></a>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-icon-1">🌙</button>
+  </nav>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div class="ob-wrap">
+      <div class="prog-wrap">
+        <div class="prog-lbl"><span id="ob-lbl">Шаг 1 из 6</span><span id="ob-pct">0%</span></div>
+        <div class="prog-track"><div class="prog-fill" id="ob-prog" style="width:0%"></div></div>
+      </div>
+      <div class="ob-panda" id="ob-emoji">🐼</div>
+      <div class="ob-bubble"><p id="ob-q">Привет! Я Panda AI 🐼 Помогу создать персональный план. Как тебя зовут?</p></div>
+      <div id="ob-opts"></div>
+      <input class="ob-inp" id="ob-inp" placeholder="Введи ответ..." style="display:none"/>
+      <div id="ob-plan"></div>
+      <button class="ob-btn" id="ob-next" onclick="obNext()" disabled>Далее →</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen">
+  <div class="dash-hdr">
+    <div class="dash-logo"><span>🐼</span><span>PandaTwins</span></div>
+    <span class="pill pill-s">🔥 <span id="d-streak">1</span> день</span>
+    <span class="pill pill-x">⭐ <span id="d-xp">0</span> XP</span>
+    <span class="pill pill-f" onclick="openFB()">💬 Отзыв</span>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-icon-2" style="margin-left:auto">🌙</button>
+  </div>
+  <div class="dash-body">
+    <div class="welcome-card">
+      <div class="w-panda">🐼</div>
+      <div class="w-text">
+        <h2>Привет, <span id="d-name">друг</span>! 👋</h2>
+        <p id="d-sub">Твой персональный план готов. Начнём?</p>
+      </div>
+    </div>
+    <div class="forecast-card">
+      <div class="f-icon">🎯</div>
+      <div class="f-text">
+        <h4 id="f-title">Прогноз: цель за 8 недель</h4>
+        <p>При <span id="f-min">15</span> мин/день в твоём ритме — ты достигнешь цели.</p>
+      </div>
+    </div>
+    <div class="sec-title">📚 Уроки на сегодня</div>
+    <div id="lessons-box"></div>
+    <div class="sec-title">📊 Мой прогресс</div>
+    <div class="prog-card">
+      <div class="prog-row"><span id="pr-subj">English — Beginner</span><span id="pr-pct">0%</span></div>
+      <div class="pbar"><div class="pfill" id="pr-fill" style="width:0%"></div></div>
+      <div style="color:var(--text2);font-size:12px;margin-top:4px">Пройдено: <span id="pr-done">0</span> из 24 уроков</div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="screen">
+  <div class="lesson-hdr">
+    <button class="back-btn" onclick="goTo('dashboard')">← Назад</button>
+    <div class="lesson-prog-wrap"><div class="prog-track"><div class="prog-fill" id="l-prog" style="width:0%"></div></div></div>
+    <span class="lesson-title-lbl" id="l-title">Урок</span>
+  </div>
+  <div class="lesson-body">
+    <!-- FLASHCARD -->
+    <div id="m-flash" style="display:none">
+      <div style="text-align:center;margin-bottom:16px"><span style="color:var(--text2);font-size:13px;font-weight:700">Карточка <span id="c-idx">1</span> из <span id="c-tot">10</span></span></div>
+      <div class="flashcard" onclick="revealCard()">
+        <div class="c-hint" id="c-hint">Нажми чтобы открыть</div>
+        <div class="c-word" id="c-word">hello</div>
+        <div class="c-phon" id="c-phon">/həˈloʊ/</div>
+        <div class="c-trans" id="c-trans">привет</div>
+        <div class="c-ex" id="c-ex"></div>
+      </div>
+      <div class="card-acts" id="ca-reveal"><button class="c-btn reveal" onclick="revealCard()">👁 Показать ответ</button></div>
+      <div class="card-acts" id="ca-rate" style="display:none">
+        <button class="c-btn hard" onclick="rateCard()">😰 Сложно</button>
+        <button class="c-btn ok" onclick="rateCard()">🤔 Нормально</button>
+        <button class="c-btn easy" onclick="rateCard()">😊 Легко!</button>
+      </div>
+    </div>
+    <!-- QUIZ -->
+    <div id="m-quiz" style="display:none">
+      <div class="quiz-q">
+        <div class="quiz-lbl">Вопрос <span id="qi">1</span> из <span id="qt">5</span></div>
+        <div class="quiz-txt" id="qq"></div>
+      </div>
+      <div class="quiz-opts" id="qo"></div>
+      <div class="quiz-fb" id="qf"></div>
+      <button class="ob-btn" id="q-next" onclick="nextQ()" style="display:none">Следующий →</button>
+    </div>
+    <!-- CHAT -->
+    <div id="m-chat" style="display:none">
+      <div style="margin-bottom:13px">
+        <div style="font-size:16px;font-weight:800;margin-bottom:4px" id="chat-hdr">💬 Panda AI</div>
+        <div style="color:var(--text2);font-size:13px">Задавай вопросы. Отвечу честно со ссылкой на источник.</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg ai"><div class="msg-av">🐼</div><div class="msg-bub" id="chat-hi">Привет! Я Panda AI. Задавай вопросы — отвечу честно!</div></div>
+        </div>
+        <div class="chat-inp-wrap">
+          <input class="chat-inp" id="chat-inp" placeholder="Задай вопрос..." onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="chat-send" id="chat-go" onclick="sendChat()">→</button>
+        </div>
+      </div>
+    </div>
+    <!-- COMPLETE -->
+    <div class="complete" id="m-done">
+      <div class="cp" id="done-emoji">🎉</div>
+      <h2>Урок завершён!</h2>
+      <p id="done-msg">Отличная работа! Panda AI гордится тобой 🐼</p>
+      <div class="c-stats">
+        <div class="cs"><div class="cs-n" id="d-cxp">+20</div><div class="cs-l">XP</div></div>
+        <div class="cs"><div class="cs-n" id="d-score">100%</div><div class="cs-l">Правильных</div></div>
+        <div class="cs"><div class="cs-n" id="d-time">8</div><div class="cs-l">минут</div></div>
+      </div>
+      <button class="btn-primary" onclick="goTo('dashboard')">На главную 🐼</button>
+    </div>
+  </div>
+</div>
+
+<button class="fb-btn" id="fb-btn" onclick="openFB()" style="display:none">💬 Отзыв</button>
+<div class="fb-modal" id="fb-modal">
+  <div class="fb-box">
+    <h3>🐼 Помоги сделать лучше!</h3>
+    <p>Мы только запускаемся. Твой честный отзыв — топливо для проекта.</p>
+    <div class="fb-stars" id="fb-stars"><span class="fb-s" onclick="rateS(1)">⭐</span><span class="fb-s" onclick="rateS(2)">⭐</span><span class="fb-s" onclick="rateS(3)">⭐</span><span class="fb-s" onclick="rateS(4)">⭐</span><span class="fb-s" onclick="rateS(5)">⭐</span></div>
+    <textarea class="fb-ta" id="fb-ta" placeholder="Что понравилось? Что улучшить?"></textarea>
+    <div class="fb-acts">
+      <button class="fb-cancel" onclick="closeFB()">Закрыть</button>
+      <button class="fb-submit" onclick="submitFB()">Отправить 🐼</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ STATE ══
+const S={userName:'',goal:'english',personality:'visual',dailyMin:15,bestTime:'',
+  xp:0,streak:1,lessonsDone:0,cardIdx:0,cardRevealed:false,
+  quizIdx:0,quizScore:0,lessonStart:0,starRating:0,deck:[],quiz:[]};
+
+// ══ THEME ══
+let dark=true;
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.querySelectorAll('[id^="theme-icon"]').forEach(b=>b.textContent=dark?'🌙':'☀️');
+}
+
+// ══ NAV ══
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('fb-btn').style.display=(id==='dashboard'||id==='lesson')?'block':'none';
+}
+
+// ══ CONTENT ══
+const DB={
+  english:{name:'Английский',icon:'🇬🇧',forecast:'English A1→B1 за',
+    deck:[
+      {w:'hello',ph:'/həˈloʊ/',ru:'привет',ex:'"Hello!" — Привет!'},
+      {w:'thank you',ph:'/θæŋk juː/',ru:'спасибо',ex:'"Thank you!" — Спасибо!'},
+      {w:'please',ph:'/pliːz/',ru:'пожалуйста',ex:'"Please help me." — Пожалуйста, помоги.'},
+      {w:'sorry',ph:'/ˈsɒri/',ru:'извини',ex:'"Sorry, I am late." — Извини, я опоздал.'},
+      {w:'water',ph:'/ˈwɔːtər/',ru:'вода',ex:'"Some water, please." — Воды, пожалуйста.'},
+      {w:'friend',ph:'/frend/',ru:'друг',ex:'"My best friend." — Мой лучший друг.'},
+      {w:'happy',ph:'/ˈhæpi/',ru:'счастливый',ex:'"I am happy!" — Я счастлив!'},
+      {w:'home',ph:'/hoʊm/',ru:'дом',ex:'"I go home." — Я иду домой.'},
+      {w:'food',ph:'/fuːd/',ru:'еда',ex:'"The food is great!" — Еда отличная!'},
+      {w:'work',ph:'/wɜːrk/',ru:'работа',ex:'"I go to work." — Я иду на работу.'},
+    ],
+    quiz:[
+      {q:'Как переводится "Good morning"?',opts:['Добрый вечер','Доброе утро','Спокойной ночи','Добрый день'],c:1,ex:'"Good morning" — приветствие в утреннее время. Источник: Cambridge Dictionary.'},
+      {q:'Что означает "I\'m sorry"?',opts:['Я счастлив','Я голоден','Мне жаль','Я устал'],c:2,ex:'"I\'m sorry" — сожаление или извинение. Источник: Merriam-Webster.'},
+      {q:'Как спросить "Как тебя зовут?"',opts:['How old are you?','Where are you from?','What is your name?','How are you?'],c:2,ex:'"What is your name?" — стандартное знакомство. Источник: Oxford Learner\'s Dictionaries.'},
+      {q:'"The cat is on the table" — перевод?',opts:['Кот под столом','Кот на столе','Кот рядом','Кот за столом'],c:1,ex:'"on" = на поверхности. Источник: English Grammar in Use.'},
+      {q:'Что означает "big"?',opts:['маленький','быстрый','большой','тёмный'],c:2,ex:'"Big" = большой, антоним "small". Источник: Longman Dictionary.'},
+    ],
+    sys:'Ты — Panda AI, учитель английского языка на PandaTwins. Отвечай ТОЛЬКО на вопросы об английском. Объясняй просто с примерами. Ссылайся на Cambridge Grammar, Oxford Dictionary. Отвечай на русском, примеры на английском. Максимум 150 слов.',
+    hi:'Привет! Я Panda AI 🐼 Задавай вопросы по английскому — грамматика, слова, произношение. Отвечу честно!',
+    lessons:[
+      {type:'flash',tag:'🃏 Карточки',ts:'',title:'Everyday English — 10 слов',desc:'Самые нужные слова. Метод интервального повторения.',btn:'Начать урок 🚀',bc:''},
+      {type:'quiz',tag:'🎯 Квиз',ts:'background:var(--orange-soft);color:var(--orange)',title:'Проверь себя — Greetings',desc:'5 вопросов. Panda AI объяснит если ошибёшься.',btn:'Пройти квиз 🎯',bc:'var(--orange)'},
+      {type:'chat',tag:'💬 Panda AI',ts:'background:var(--accent-soft);color:var(--accent)',title:'Спроси Panda AI',desc:'Задавай вопросы по английскому. Честные ответы.',btn:'Спросить 💬',bc:'var(--accent)'},
+    ]
+  },
+  math:{name:'Математика',icon:'➕',forecast:'базовая математика за',
+    deck:[
+      {w:'2+2',ph:'сложение',ru:'= 4',ex:'2 яблока + 2 яблока = 4 яблока'},
+      {w:'10−3',ph:'вычитание',ru:'= 7',ex:'10 конфет − 3 = 7 конфет осталось'},
+      {w:'3×4',ph:'умножение',ru:'= 12',ex:'3 ряда по 4 стула = 12 стульев'},
+      {w:'15÷3',ph:'деление',ru:'= 5',ex:'15 яблок на 3 человека = по 5'},
+      {w:'2²',ph:'степень',ru:'= 4',ex:'2 в квадрате = 2×2 = 4'},
+      {w:'√9',ph:'корень',ru:'= 3',ex:'√9 = 3, потому что 3×3 = 9'},
+      {w:'π',ph:'3.14159...',ru:'число пи',ex:'Длина окружности = 2πr'},
+      {w:'a²+b²=c²',ph:'Пифагор',ru:'катеты и гипотенуза',ex:'Катеты 3 и 4 → гипотенуза = 5'},
+    ],
+    quiz:[
+      {q:'Сколько будет 7×8?',opts:['54','56','64','48'],c:1,ex:'7×8 = 56. Таблица умножения. Источник: учебник математики 3 класс.'},
+      {q:'Периметр квадрата со стороной 5?',opts:['10','15','20','25'],c:2,ex:'P = 4×5 = 20. Источник: учебник геометрии.'},
+      {q:'15% от 200 = ?',opts:['25','30','15','40'],c:1,ex:'200×0.15 = 30. Источник: учебник математики 6 класс.'},
+      {q:'Результат умножения называется?',opts:['Сумма','Разность','Произведение','Частное'],c:2,ex:'Произведение — результат умножения. Источник: математический словарь.'},
+      {q:'Чему равно 2³?',opts:['6','8','9','4'],c:1,ex:'2³ = 2×2×2 = 8. Источник: учебник алгебры 7 класс.'},
+    ],
+    sys:'Ты — Panda AI, учитель математики на PandaTwins. Объясняй просто с примерами из жизни. Только из официальных учебников. Отвечай на русском. Максимум 150 слов.',
+    hi:'Привет! Я Panda AI 🐼 Задавай вопросы по математике — формулы, задачи, теоремы. Объясню понятно!',
+    lessons:[
+      {type:'flash',tag:'🃏 Карточки',ts:'',title:'Основы математики',desc:'Базовые операции и формулы. Запомни — решай автоматически.',btn:'Начать урок 🚀',bc:''},
+      {type:'quiz',tag:'🎯 Квиз',ts:'background:var(--orange-soft);color:var(--orange)',title:'Проверь себя',desc:'5 задач по арифметике. Panda AI объяснит решение.',btn:'Решить 🎯',bc:'var(--orange)'},
+      {type:'chat',tag:'💬 Panda AI',ts:'background:var(--accent-soft);color:var(--accent)',title:'Спроси Panda AI',desc:'Задавай вопросы по математике.',btn:'Спросить 💬',bc:'var(--accent)'},
+    ]
+  },
+  coding:{name:'Программирование',icon:'💻',forecast:'основы кода за',
+    deck:[
+      {w:'variable',ph:'переменная',ru:'хранит данные',ex:'let name = "Алексей";'},
+      {w:'function',ph:'функция',ru:'блок кода с именем',ex:'function sayHi() { ... }'},
+      {w:'loop',ph:'цикл',ru:'повторяет действие',ex:'for (let i=0; i<5; i++) { ... }'},
+      {w:'array',ph:'массив',ru:'список значений',ex:'let arr = [1, 2, 3];'},
+      {w:'if/else',ph:'условие',ru:'выбор действия',ex:'if (x > 0) { ... } else { ... }'},
+      {w:'string',ph:'строка',ru:'текст в коде',ex:'let text = "Привет!";'},
+      {w:'boolean',ph:'булево',ru:'true или false',ex:'let ok = true;'},
+      {w:'console.log',ph:'вывод',ru:'показать в консоли',ex:'console.log("Hello!");'},
+    ],
+    quiz:[
+      {q:'Что хранит переменная?',opts:['Только числа','Только текст','Любые данные','Ничего'],c:2,ex:'Переменная хранит любые данные. Источник: MDN Web Docs.'},
+      {q:'Что делает цикл for?',opts:['Хранит данные','Повторяет код N раз','Объявляет функцию','Сравнивает числа'],c:1,ex:'Цикл повторяет код нужное число раз. Источник: MDN.'},
+      {q:'Как объявить функцию в JS?',opts:['create func(){}','def func():','function func(){}','func=()'],c:2,ex:'"function имя() {}" — стандартный синтаксис JS. Источник: MDN.'},
+      {q:'Что выведет console.log(2+2)?',opts:['22','4','2+2','ошибку'],c:1,ex:'JS сложит числа и выведет 4. Источник: JavaScript.info.'},
+      {q:'Тип данных true/false?',opts:['String','Number','Boolean','Array'],c:2,ex:'Boolean — true или false. Источник: MDN.'},
+    ],
+    sys:'Ты — Panda AI, учитель программирования на PandaTwins. Объясняй концепции с примерами кода. Только из MDN, JavaScript.info. Отвечай на русском, код на JS. Максимум 150 слов.',
+    hi:'Привет! Я Panda AI 🐼 Спрашивай по программированию — код, алгоритмы, функции. Объясню с примерами!',
+    lessons:[
+      {type:'flash',tag:'🃏 Карточки',ts:'',title:'Основы кода — ключевые термины',desc:'8 базовых понятий. Знаешь их — понимаешь любой код.',btn:'Начать урок 🚀',bc:''},
+      {type:'quiz',tag:'🎯 Квиз',ts:'background:var(--orange-soft);color:var(--orange)',title:'Проверь: JavaScript',desc:'5 вопросов по синтаксису JS.',btn:'Решить 🎯',bc:'var(--orange)'},
+      {type:'chat',tag:'💬 Panda AI',ts:'background:var(--accent-soft);color:var(--accent)',title:'Спроси Panda AI',desc:'Задавай вопросы по коду.',btn:'Спросить 💬',bc:'var(--accent)'},
+    ]
+  },
+  other:{name:'Свой предмет',icon:'🎨',forecast:'твоя цель за',
+    deck:[
+      {w:'Цель',ph:'Goal',ru:'то, чего хочешь достичь',ex:'Чёткая цель = половина успеха.'},
+      {w:'Фокус',ph:'Focus',ru:'концентрация на одном',ex:'20 мин фокуса > 2 часа отвлечений.'},
+      {w:'Повторение',ph:'Repetition',ru:'ключ к запоминанию',ex:'Повтори 5 раз — запомнишь навсегда.'},
+      {w:'Практика',ph:'Practice',ru:'учись делая',ex:'Теория без практики — ничто.'},
+      {w:'Прогресс',ph:'Progress',ru:'маленькие шаги вперёд',ex:'1% лучше каждый день = 37x за год.'},
+    ],
+    quiz:[
+      {q:'Какой метод обучения самый эффективный?',opts:['Читать учебник','Активные тесты','Смотреть видео','Слушать аудио'],c:1,ex:'Активное воспроизведение (тесты) эффективнее пассивного чтения в 2-3 раза. Roediger & Karpicke, 2006.'},
+      {q:'Что такое интервальное повторение?',opts:['Каждый час','Повторять с нарастающими интервалами','Читать одно и то же','Паузы каждые 5 минут'],c:1,ex:'Повторять через 1 день, 3, 7, 21... Источник: Hermann Ebbinghaus.'},
+      {q:'Сколько часов сна нужно для памяти?',opts:['4-5','6-7','7-9','10+'],c:2,ex:'7-9 часов критически важны для консолидации памяти. Источник: Walker M., "Why We Sleep".'},
+      {q:'Что такое метод Помодоро?',opts:['25 мин работы + 5 мин отдых','1 час без перерыва','Учёба только утром','Делать всё одновременно'],c:0,ex:'25 минут фокус + 5 отдых. Создал Франческо Чирилло.'},
+      {q:'Когда лучше учиться?',opts:['Только утром','Только вечером','Зависит от хронотипа','Не важно'],c:2,ex:'Зависит от хронотипа (сова/жаворонок). Источник: исследования циркадных ритмов.'},
+    ],
+    sys:'Ты — Panda AI, помощник по обучению на PandaTwins. Помогай освоить любой предмет. Давай советы по методам обучения. Только проверенная информация. Максимум 150 слов.',
+    hi:'Привет! Я Panda AI 🐼 Расскажи свою тему — помогу найти лучший подход!',
+    lessons:[
+      {type:'flash',tag:'🃏 Карточки',ts:'',title:'Методы обучения',desc:'Научные принципы как учиться быстро и надолго.',btn:'Начать урок 🚀',bc:''},
+      {type:'quiz',tag:'🎯 Квиз',ts:'background:var(--orange-soft);color:var(--orange)',title:'Знаешь как учиться?',desc:'5 вопросов о науке обучения.',btn:'Пройти квиз 🎯',bc:'var(--orange)'},
+      {type:'chat',tag:'💬 Panda AI',ts:'background:var(--accent-soft);color:var(--accent)',title:'Спроси Panda AI',desc:'Расскажи тему — помогу с планом.',btn:'Спросить 💬',bc:'var(--accent)'},
+    ]
+  }
+};
+
+const PERS={
+  empath:{label:'Эмпат',hint:'💭 Почувствуй значение — нажми чтобы открыть',intro:'Представь ситуацию: '},
+  introvert:{label:'Интроверт',hint:'🌿 Изучи в своём темпе — нажми чтобы открыть',intro:'Подумай спокойно: '},
+  visual:{label:'Визуал',hint:'👁 Представь это образно — нажми чтобы открыть',intro:'Нарисуй в голове: '},
+  kinesthetic:{label:'Практик',hint:'🛠 Применяй сразу — нажми чтобы открыть',intro:'Реши практически: '},
+  reading:{label:'Читатель',hint:'📖 Читай внимательно — нажми чтобы открыть',intro:'Прочитай дважды: '},
+};
+
+// ══ ONBOARDING ══
+const OB=[
+  {q:'Привет! Я Panda AI 🐼 Помогу создать персональный план. Как тебя зовут?',type:'text',key:'userName',ph:'Твоё имя...',em:'🐼'},
+  {q:null,type:'opts',key:'goal',em:'🤔',opts:[{e:'🇬🇧',l:'Английский язык',v:'english'},{e:'💻',l:'Программирование',v:'coding'},{e:'➕',l:'Математика',v:'math'},{e:'🎨',l:'Что-то другое',v:'other'}]},
+  {q:'Как ты себя чувствуешь в общении с людьми?',type:'opts',key:'personality',em:'🧠',opts:[
+    {e:'💙',l:'Я эмпат — глубоко чувствую людей',v:'empath'},
+    {e:'🌿',l:'Я интроверт — люблю тишину и глубину',v:'introvert'},
+    {e:'👁',l:'Я визуал — мыслю образами',v:'visual'},
+    {e:'🛠',l:'Я практик — хочу сразу делать',v:'kinesthetic'},
+    {e:'📖',l:'Я читатель — люблю разбираться',v:'reading'},
+  ]},
+  {q:'Сколько минут в день на обучение?',type:'opts',key:'dailyMin',em:'⏰',opts:[{e:'⚡',l:'5–10 минут',v:10},{e:'✅',l:'15–20 минут',v:15},{e:'💪',l:'30+ минут',v:30}]},
+  {q:'Когда удобнее учиться?',type:'opts',key:'bestTime',em:'🌅',opts:[{e:'🌅',l:'Утром',v:'morning'},{e:'☀️',l:'Днём',v:'afternoon'},{e:'🌙',l:'Вечером',v:'evening'}]},
+  {q:null,type:'plan',em:'🎉'}
+];
+let obStep=0,obAns=null;
+
+function obInit(){obStep=0;obAns=null;renderOb();}
+
+function renderOb(){
+  const s=OB[obStep];
+  const pct=Math.round((obStep/OB.length)*100);
+  document.getElementById('ob-prog').style.width=pct+'%';
+  document.getElementById('ob-lbl').textContent=`Шаг ${obStep+1} из ${OB.length}`;
+  document.getElementById('ob-pct').textContent=pct+'%';
+  document.getElementById('ob-emoji').textContent=s.em;
+  document.getElementById('ob-plan').innerHTML='';
+  document.getElementById('ob-next').disabled=true;
+  document.getElementById('ob-next').textContent='Далее →';
+
+  let q=s.q;
+  if(obStep===1) q=`${S.userName}, отлично! 😊 Что хочешь выучить?`;
+  if(obStep===5) q=`${S.userName}, создаю твой план...`;
+  document.getElementById('ob-q').textContent=q||'';
+
+  const wrap=document.getElementById('ob-opts');
+  const inp=document.getElementById('ob-inp');
+  wrap.innerHTML=''; inp.style.display='none'; inp.value='';
+
+  if(s.type==='text'){
+    inp.style.display='block'; inp.placeholder=s.ph;
+    inp.oninput=()=>{obAns=inp.value.trim();document.getElementById('ob-next').disabled=!obAns;};
+    setTimeout(()=>inp.focus(),100);
+  } else if(s.type==='opts'){
+    s.opts.forEach(o=>{
+      const b=document.createElement('button');
+      b.className='ob-opt';
+      b.innerHTML=`<span style="font-size:20px">${o.e}</span> ${o.l}`;
+      b.onclick=()=>{document.querySelectorAll('.ob-opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');obAns=o.v;document.getElementById('ob-next').disabled=false;};
+      wrap.appendChild(b);
+    });
+  } else if(s.type==='plan'){
+    document.getElementById('ob-next').disabled=true;
+    setTimeout(()=>buildPlan(),700);
+  }
+  if(obStep===5) document.getElementById('ob-next').textContent='К обучению! 🚀';
+}
+
+function buildPlan(){
+  const c=DB[S.goal||'english'];
+  const p=PERS[S.personality||'visual'];
+  const w=S.dailyMin>=30?4:S.dailyMin>=15?8:12;
+  document.getElementById('ob-plan').innerHTML=`
+    <div class="plan-card">
+      <h3>🎯 Твой персональный план</h3>
+      <div class="plan-row"><span class="plan-lbl">Предмет</span><span class="plan-val">${c.icon} ${c.name}</span></div>
+      <div class="plan-row"><span class="plan-lbl">Твой тип</span><span class="plan-val">${p.label}</span></div>
+      <div class="plan-row"><span class="plan-lbl">Стиль уроков</span><span class="plan-val">${p.hint.split('—')[0].trim()}</span></div>
+      <div class="plan-row"><span class="plan-lbl">Время в день</span><span class="plan-val">${S.dailyMin} мин</span></div>
+      <div class="plan-row"><span class="plan-lbl">Прогноз</span><span class="plan-val">🎯 ${w} недель</span></div>
+    </div>`;
+  document.getElementById('ob-q').textContent=`${S.userName}, твой план готов! 🎉`;
+  document.getElementById('ob-emoji').textContent='🎉';
+  document.getElementById('ob-next').disabled=false;
+  document.getElementById('ob-next').textContent='К обучению! 🚀';
+  document.getElementById('f-title').textContent=`Прогноз: ${c.forecast} ${w} недель`;
+  document.getElementById('f-min').textContent=S.dailyMin;
+  document.getElementById('pr-subj').textContent=`${c.name} — Beginner`;
+}
+
+function obNext(){
+  const s=OB[obStep];
+  if(s.type==='text'&&obAns) S[s.key]=obAns;
+  else if(s.type==='opts'&&obAns!==null) S[s.key]=obAns;
+  obAns=null; obStep++;
+  if(obStep>=OB.length){
+    S.userName=S.userName||'друг';
+    document.getElementById('d-name').textContent=S.userName;
+    document.getElementById('d-sub').textContent=`Твой план готов. ${S.dailyMin} мин/день — и ты у цели! 🐼`;
+    renderLessons(); goTo('dashboard'); return;
+  }
+  renderOb();
+}
+
+// ══ DASHBOARD ══
+function renderLessons(){
+  const c=DB[S.goal||'english'];
+  const box=document.getElementById('lessons-box');
+  box.innerHTML='';
+  c.lessons.forEach(l=>{
+    const d=document.createElement('div');
+    d.className='lesson-card';
+    d.onclick=()=>startLesson(l.type);
+    d.innerHTML=`
+      <div class="l-meta">
+        <span class="l-tag" style="${l.ts}">${l.tag}</span>
+        <span class="l-time">⏱ ${l.type==='chat'?'свободно':'~8 мин'}</span>
+      </div>
+      <h3>${l.title}</h3>
+      <p>${l.desc}</p>
+      <button class="l-btn" style="${l.bc?`background:${l.bc}`:''}"> ${l.btn}</button>`;
+    box.appendChild(d);
+  });
+}
+
+// ══ LESSON ══
+function startLesson(type){
+  const c=DB[S.goal||'english'];
+  const p=PERS[S.personality||'visual'];
+  S.lessonStart=Date.now();
+  goTo('lesson');
+  ['m-flash','m-quiz','m-chat'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('m-done').classList.remove('show');
+
+  if(type==='flash'){
+    document.getElementById('l-title').textContent='🃏 Карточки';
+    S.deck=[...c.deck]; S.cardIdx=0; S.cardRevealed=false;
+    document.getElementById('m-flash').style.display='block';
+    renderCard(p);
+  } else if(type==='quiz'){
+    document.getElementById('l-title').textContent='🎯 Квиз';
+    S.quiz=[...c.quiz]; S.quizIdx=0; S.quizScore=0;
+    document.getElementById('m-quiz').style.display='block';
+    renderQ(p);
+  } else {
+    document.getElementById('l-title').textContent='💬 Panda AI';
+    document.getElementById('chat-hdr').textContent=`💬 Panda AI — ${c.name}`;
+    document.getElementById('chat-hi').textContent=c.hi;
+    document.getElementById('m-chat').style.display='block';
+    document.getElementById('l-prog').style.width='100%';
+    document.getElementById('chat-msgs').innerHTML=`<div class="msg ai"><div class="msg-av">🐼</div><div class="msg-bub">${c.hi}</div></div>`;
+    window._sys=c.sys; window._goal=S.goal;
+  }
+}
+
+function renderCard(p){
+  const card=S.deck[S.cardIdx];
+  S.cardRevealed=false;
+  document.getElementById('c-idx').textContent=S.cardIdx+1;
+  document.getElementById('c-tot').textContent=S.deck.length;
+  document.getElementById('c-word').textContent=card.w;
+  document.getElementById('c-phon').textContent=card.ph;
+  document.getElementById('c-trans').textContent=card.ru;
+  document.getElementById('c-ex').textContent=card.ex;
+  document.getElementById('c-trans').classList.remove('show');
+  document.getElementById('c-ex').classList.remove('show');
+  document.getElementById('c-hint').textContent=(p||PERS.visual).hint;
+  document.getElementById('ca-reveal').style.display='flex';
+  document.getElementById('ca-rate').style.display='none';
+  document.getElementById('l-prog').style.width=Math.round((S.cardIdx/S.deck.length)*100)+'%';
+}
+
+function revealCard(){
+  if(S.cardRevealed) return;
+  S.cardRevealed=true;
+  document.getElementById('c-trans').classList.add('show');
+  document.getElementById('c-ex').classList.add('show');
+  document.getElementById('c-hint').textContent='✅ Как ты знал это?';
+  document.getElementById('ca-reveal').style.display='none';
+  document.getElementById('ca-rate').style.display='flex';
+}
+
+function rateCard(){
+  S.cardIdx++;
+  const p=PERS[S.personality||'visual'];
+  if(S.cardIdx>=S.deck.length){finishLesson(20,100);return;}
+  renderCard(p);
+}
+
+function renderQ(p){
+  const q=S.quiz[S.quizIdx];
+  document.getElementById('qi').textContent=S.quizIdx+1;
+  document.getElementById('qt').textContent=S.quiz.length;
+  document.getElementById('qq').textContent=((p||PERS.visual).intro||'')+q.q;
+  document.getElementById('qf').className='quiz-fb';
+  document.getElementById('qf').textContent='';
+  document.getElementById('q-next').style.display='none';
+  document.getElementById('l-prog').style.width=Math.round((S.quizIdx/S.quiz.length)*100)+'%';
+  const wrap=document.getElementById('qo');
+  wrap.innerHTML='';
+  const lbl=['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt';
+    b.innerHTML=`<span style="font-weight:900;color:var(--text2);min-width:16px;font-family:Nunito">${lbl[i]}</span> ${o}`;
+    b.onclick=()=>checkQ(i,b);
+    wrap.appendChild(b);
+  });
+}
+
+function checkQ(sel,btn){
+  const q=S.quiz[S.quizIdx];
+  document.querySelectorAll('.q-opt').forEach(b=>b.classList.add('dis'));
+  const fb=document.getElementById('qf');
+  if(sel===q.c){btn.classList.add('ok');fb.className='quiz-fb ok';fb.textContent='✅ Правильно! '+q.ex;S.quizScore++;}
+  else{btn.classList.add('no');document.querySelectorAll('.q-opt')[q.c].classList.add('ok');fb.className='quiz-fb no';fb.textContent='❌ Не совсем. '+q.ex;}
+  document.getElementById('q-next').style.display='block';
+}
+
+function nextQ(){
+  S.quizIdx++;
+  const p=PERS[S.personality||'visual'];
+  if(S.quizIdx>=S.quiz.length){finishLesson(15,Math.round((S.quizScore/S.quiz.length)*100));return;}
+  renderQ(p);
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-inp');
+  const msg=inp.value.trim(); if(!msg) return;
+  inp.value=''; addMsg('u',msg);
+  document.getElementById('chat-go').disabled=true;
+  const tid=addTyping();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:window._sys||'Ты Panda AI. Отвечай кратко и честно.',messages:[{role:'user',content:msg}]})});
+    removeTyping(tid);
+    if(r.ok){const d=await r.json();addMsg('ai',d.content?.[0]?.text||'Ошибка.');}
+    else addMsg('ai',fallback(msg));
+  }catch(e){removeTyping(tid);addMsg('ai',fallback(msg));}
+  document.getElementById('chat-go').disabled=false;
+}
+
+function fallback(msg){
+  const g=window._goal||'english'; const m=msg.toLowerCase();
+  if(g==='english'){
+    if(m.includes('перфект')||m.includes('perfect')) return 'Present Perfect: have/has + V3. Для действий связанных с настоящим. "I have finished." Ключевые слова: already, yet, just. Источник: Cambridge Grammar.';
+    if(m.includes('артикл')||m.includes(' the ')||m.includes(' a ')) return '"A/An" — первое упоминание. "The" — уже известный объект. Источник: Oxford Grammar.';
+    return 'Задай вопрос по английскому — грамматика, слова, произношение — отвечу со ссылкой на источник! 🐼';
+  }
+  if(g==='math') return 'Задай вопрос по математике — формулы, задачи, теоремы — объясню с примерами из учебника! 🐼';
+  if(g==='coding'){
+    if(m.includes('массив')||m.includes('array')) return 'Массив: let arr=[1,2,3]. Доступ: arr[0]=1. Методы: push, pop, map, filter. Источник: MDN.';
+    return 'Задай вопрос по программированию — объясню с примером кода! 🐼';
+  }
+  return 'Расскажи подробнее о своей теме — помогу найти лучший подход! 🐼';
+}
+
+function addMsg(role,text){
+  const w=document.getElementById('chat-msgs');
+  const d=document.createElement('div');
+  d.className=`msg ${role}`;
+  d.innerHTML=`<div class="msg-av">${role==='ai'?'🐼':'👤'}</div><div class="msg-bub">${text.replace(/\n/g,'<br>')}</div>`;
+  w.appendChild(d); w.scrollTop=w.scrollHeight;
+}
+function addTyping(){
+  const w=document.getElementById('chat-msgs');
+  const id='t'+Date.now();
+  const d=document.createElement('div');
+  d.className='msg ai'; d.id=id;
+  d.innerHTML='<div class="msg-av">🐼</div><div class="msg-bub"><div class="typing"><span></span><span></span><span></span></div></div>';
+  w.appendChild(d); w.scrollTop=w.scrollHeight; return id;
+}
+function removeTyping(id){const e=document.getElementById(id);if(e)e.remove();}
+
+function finishLesson(xp,score){
+  S.xp+=xp; S.lessonsDone++;
+  const t=Math.round((Date.now()-S.lessonStart)/60000)||1;
+  ['m-flash','m-quiz','m-chat'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('l-prog').style.width='100%';
+  const d=document.getElementById('m-done');
+  d.classList.add('show');
+  document.getElementById('d-cxp').textContent='+'+xp;
+  document.getElementById('d-score').textContent=score+'%';
+  document.getElementById('d-time').textContent=t;
+  document.getElementById('done-emoji').textContent=score>=80?'🎉':score>=60?'😊':'💪';
+  document.getElementById('done-msg').textContent=score>=80?'Отлично! Panda AI гордится тобой 🐼':'Хороший результат! Повтори ещё раз 🐼';
+  document.getElementById('d-xp').textContent=S.xp;
+  const p=Math.min(Math.round((S.lessonsDone/24)*100),100);
+  document.getElementById('pr-pct').textContent=p+'%';
+  document.getElementById('pr-fill').style.width=p+'%';
+  document.getElementById('pr-done').textContent=S.lessonsDone;
+}
+
+// FEEDBACK
+function openFB(){document.getElementById('fb-modal').classList.add('open');}
+function closeFB(){document.getElementById('fb-modal').classList.remove('open');}
+function rateS(n){S.starRating=n;document.querySelectorAll('.fb-s').forEach((s,i)=>s.classList.toggle('on',i<n));}
+function submitFB(){
+  if(!S.starRating){alert('Поставь оценку ⭐');return;}
+  const fb={stars:S.starRating,text:document.getElementById('fb-ta').value,name:S.userName,ts:new Date().toISOString()};
+  const all=JSON.parse(localStorage.getItem('pt_fb')||'[]');
+  all.push(fb); localStorage.setItem('pt_fb',JSON.stringify(all));
+  closeFB();
+  // window.open('https://forms.gle/ТВОЯ_ССЫЛКА','_blank'); // ← вставь ссылку Google Form
+  const b=document.getElementById('fb-btn');
+  b.textContent='✅ Спасибо!'; b.style.background='var(--green)';
+  setTimeout(()=>{b.textContent='💬 Отзыв';b.style.background='';},3000);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{obInit();renderLessons();});
+</script>
+</body>
+</html>
